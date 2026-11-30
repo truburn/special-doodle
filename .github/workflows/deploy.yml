@@ -32,6 +32,9 @@ jobs:
         # env:
         #   FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
 
+      - name: Update Playwright Browsers
+        run: npx playwright install --with-deps
+
       - name: Formatting Check
         run: npm run format:check
 
@@ -66,6 +69,9 @@ jobs:
         run: npm  ci
         # env:
         #   FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+
+      - name: Update Playwright Browsers
+        run: npx playwright install --with-deps
 
       - name: Build Project
         run: npm run build
