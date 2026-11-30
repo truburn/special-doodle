@@ -1,4 +1,4 @@
-# Advent of Code 2026 Solutions
+# Special Doodle
 
 Welcome to my personal repository showcasing my solutions for **[Advent of Code](https://adventofcode.com/)**. Advent of Code is an annual set of Christmas-themed computer programming challenges that follow an Advent calendar. It is a fantastic way to practice problem-solving skills and explore different algorithms.
 
