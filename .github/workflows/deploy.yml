@@ -1,43 +1,56 @@
-name: Deploy to GitHub Pages
+name: Build and Deploy
 
 on:
   push:
     branches:
-      - main # Adjust if your main branch is named differently
+      - main
+
+permissions:
+  contents: write
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # Required to push to the gh-pages branch
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
 
-      # 1. Build the React App
-      - name: Build React App
+      - name: Lint check
+        run: npm run lint
+
+      - name: Prettier check
+        run: npm run format:check
+
+      - name: TypeScript check
+        run: npm run type-check
+
+      - name: Run unit tests
+        run: npm run test:run
+
+      - name: Build project
         run: npm run build
 
-      # 2. Build Storybook
       - name: Build Storybook
         run: npm run build-storybook
 
-      # 3. Combine outputs
-      # This moves the Storybook build into a 'storybook' folder inside the React dist folder
-      - name: Move Storybook to build directory
-        run: mv storybook-static dist/storybook
+      - name: Setup Storybook for deployment
+        run: |
+          mkdir -p dist/storybook
+          cp -r storybook-static/* dist/storybook/
 
-      # 4. Deploy to GitHub Pages
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          folder: dist
+          branch: gh-pages
+          clean: true
