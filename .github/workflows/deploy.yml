@@ -1,0 +1,41 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main # Adjust if your main branch is named differently
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 1. Build the React App
+      - name: Build React App
+        run: npm run build
+
+      # 2. Build Storybook
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      # 3. Combine outputs
+      # This moves the Storybook build into a 'storybook' folder inside the React dist folder
+      - name: Move Storybook to build directory
+        run: mv storybook-static dist/storybook
+
+      # 4. Deploy to GitHub Pages
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
