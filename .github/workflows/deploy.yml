@@ -49,6 +49,12 @@ jobs:
       - name: Build Storybook
         run: npm run build-storybook
 
+      - name: Run Chromatic
+        uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Setup Storybook for deployment
         run: |
           mkdir -p dist/storybook
