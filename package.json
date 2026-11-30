@@ -37,6 +37,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
+    "chromatic": "^18.15.5",
     "oxlint": "^1.94.0",
     "playwright": "latest",
     "prettier": "^3.10.1",
