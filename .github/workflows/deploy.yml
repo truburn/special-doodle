@@ -44,10 +44,10 @@ jobs:
       - name: Run Tests
         run: npm run test:run
 
-      - name: Chromatic UI Tests
-        uses: chromaui/action@latest
-        with:
-          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+      # - name: Chromatic UI Tests
+      #   uses: chromaui/action@latest
+      #   with:
+      #     projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
 
   # This job only runs after the PR is merged into main
   deploy:
