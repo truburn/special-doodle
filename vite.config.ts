@@ -13,4 +13,13 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react(), vanillaExtractPlugin()],
+  resolve: {
+    alias: {
+      "@/assets": "./src/assets",
+      "@/components": "./src/components",
+      "@/elements": "./src/elements",
+      "@/routes": "./src/routes",
+      "@/utils": "./src/utils",
+    },
+  },
 });
