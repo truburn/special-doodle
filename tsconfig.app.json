@@ -27,6 +27,7 @@
       "@/assets/*": ["./src/assets/*"],
       "@/components/*": ["./src/components/*"],
       "@/elements/*": ["./src/elements/*"],
+      "@/hooks/*": ["./src/hooks/*"],
       "@/routes/*": ["./src/routes/*"],
       "@/utils/*": ["./src/utils/*"]
     }

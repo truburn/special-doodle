@@ -19,6 +19,8 @@ export const header = style({});
 
 export const nav = style({});
 
+export const pageTitle = style({});
+
 export const main = style({
   flex: 1,
   overflow: "auto",

@@ -25,6 +25,7 @@ export default defineConfig({
       createAliasPath("assets"),
       createAliasPath("components"),
       createAliasPath("elements"),
+      createAliasPath("hooks"),
       createAliasPath("routes"),
       createAliasPath("utils"),
     ],
