@@ -1,4 +1,4 @@
-# Advent of Code 2026 Solutions
+# Special Doodle
 
 Welcome to my personal repository showcasing my solutions for **[Advent of Code](https://adventofcode.com/)**. Advent of Code is an annual set of Christmas-themed computer programming challenges that follow an Advent calendar. It is a fantastic way to practice problem-solving skills and explore different algorithms.
 
@@ -13,8 +13,6 @@ Jennifer T. Seburn is a software engineer passionate about building scalable, us
 **[View the plain JavaScript solution code on Codepen](https://codepen.io/collection/EPLLgW)**
 
 **[View the deployed Storybook](https://truburn.github.io/special-doodle/storybook)**
-
----
 
 ## 💻 Project Overview
 
@@ -32,16 +30,16 @@ This project is for **portfolio demonstration only**. While I encourage you to i
 
 If you are interested in discussing my work or requesting permission to use any part of this codebase, please reach out to me directly via **[LinkedIn](https://www.linkedin.com/in/jenniferseburn/)**.
 
----
-
 ## 🛠️ Tech Stack
 
-- **Frontend Framework:** React
-- **Build Tool:** Vite
-- **Language:** Typescript
-- **Styling:** Vanilla Extract - CSS-in-JS
+- **Frontend Framework:** [React 19](https://react.dev/)
+- **Build Tool:** [Vite 8](https://vite.dev/)
+- **Language:** [Typescript 7](https://www.typescriptlang.org/)
+- **Styling:** [Vanilla Extract 5](https://vanilla-extract.style/)
 - **Deployment:** GitHub Pages
-- **Testing:** Vitest, React Testing Library, Storybook
+- **Testing:** [Vitest](https://vitest.dev/) | [React Testing Library 16](https://testing-library.com/docs/react-testing-library/intro/) | [Storybook 10](https://storybook.js.org/)
+- **Routing:** [React Router 8](https://reactrouter.com/)
+- **Linting:** [OxLint](https://oxc.rs/docs/guide/usage/linter.html)
 
 ---
 

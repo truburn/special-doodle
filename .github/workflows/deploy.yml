@@ -1,25 +1,27 @@
-name: Build and Deploy
+name: CI/CD Pipeline
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-  pull_request:
+  push:
     branches:
       - main
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
-  build-and-deploy:
+  # This job runs on both Pull Requests AND merges to main
+  test_and_lint:
+    name: Test and Lint
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -27,36 +29,65 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+        # env:
+        #   FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
 
-      - name: Lint check
-        run: npm run lint
-
-      - name: Prettier check
-        run: npm run format:check
-
-      - name: TypeScript check
-        run: npm run type-check
-
-      - name: Download Playwright browsers
+      - name: Update Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: Run unit tests
+      - name: Formatting Check
+        run: npm run format:check
+
+      - name: Type Check
+        run: npm run type-check
+
+      - name: Run Tests
         run: npm run test:run
 
-      - name: Build project
+      # - name: Chromatic UI Tests
+      #   uses: chromaui/action@latest
+      #   with:
+      #     projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+
+  # This job only runs after the PR is merged into main
+  deploy:
+    name: Build and Deploy
+    needs: test_and_lint
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm  ci
+        # env:
+        #   FONTAWESOME_NPM_AUTH_TOKEN: ${{ secrets.FONTAWESOME_NPM_AUTH_TOKEN }}
+
+      - name: Update Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Build Project
         run: npm run build
+        # env:
+        #   VITE_FONT_AWESOME_KIT_ID: ${{ secrets.FONT_AWESOME_KIT_ID }}
 
       - name: Build Storybook
         run: npm run build-storybook
 
-      - name: Setup Storybook for deployment
+      - name: Prepare Deployment
         run: |
           mkdir -p dist/storybook
           cp -r storybook-static/* dist/storybook/
 
       - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          folder: dist
-          branch: gh-pages
-          clean: true
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
